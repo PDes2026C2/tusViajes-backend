@@ -8,7 +8,7 @@
 
     env:
       REGISTRY: docker.io
-      IMAGE_NAME: rodribolanos/pdes-2026c2-frontend
+      IMAGE_NAME: rodribolanos/pdes-2026c2-backend
 
     jobs:
       build:
@@ -63,11 +63,11 @@
 
               # Clonamos el repositorio de infraestructura
               git clone https://x-access-token:${{ secrets.KUBE_GITHUB_TOKEN }}@github.com/PDes2026C2/kube.git kube-repo
-              cd kube-repo/tusviajes-frontend
+              cd kube-repo/tusviajes-backend
 
               # Reemplazamos la imagen con el tag del nuevo commit
-              sed -i "s|image: rodribolanos/pdes-2026c2-frontend:.*|image: rodribolanos/pdes-2026c2-frontend:${SHORT_SHA}|g" deployment.yaml
+              sed -i "s|image: rodribolanos/pdes-2026c2-backend:.*|image: rodribolanos/pdes-2026c2-backend:${SHORT_SHA}|g" deployment.yaml
 
               git add deployment.yaml
-              git commit -m "ci: bump frontend image to ${SHORT_SHA} [skip ci]" || echo "No changes to commit"
+              git commit -m "ci: bump backend image to ${SHORT_SHA} [skip ci]" || echo "No changes to commit"
               git push origin main
