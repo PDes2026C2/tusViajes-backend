@@ -49,3 +49,18 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Update manifest in kube repo
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+          env:
+            KUBE_TOKEN: ${{ secrets.KUBE_REPO_TOKEN }}
+            NEW_TAG: sha-${{ github.sha }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git clone "https://x-access-token:${KUBE_TOKEN}@github.com/PDes2026C2/kube.git" kube-repo
+          cd kube-repo
+        # Ajustá la ruta del archivo y el nombre de imagen según el servicio:
+        sed -i "s|rodribolanos/pdes-2026c2-backend:.*|rodribolanos/pdes-2026c2-backend:${NEW_TAG}|g" tusviajes-backend/deployment.yaml
+        git add tusviajes-backend/deployment.yaml
+        git diff --staged --quiet || (git commit -m "chore(flights): bump image to ${NEW_TAG}" && git push)
