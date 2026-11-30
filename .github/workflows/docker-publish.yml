@@ -62,7 +62,7 @@
               git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
               # Clonamos el repositorio de infraestructura
-              git clone https://x-access-token:${{ secrets.KUBE_GITHUB_TOKEN }}@github.com/PDes2026C2/kube.git kube-repo
+              git clone https://x-access-token:${{ secrets.KUBE_REPO_TOKEN }}@github.com/PDes2026C2/kube.git kube-repo
               cd kube-repo/tusviajes-backend
 
               # Reemplazamos la imagen con el tag del nuevo commit
